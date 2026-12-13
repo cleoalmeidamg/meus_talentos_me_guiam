@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Exercício interativo: Meus talentos me guiam. Visão de cria: seu talento tem valor." name="description"/>
+<title>Meus talentos me guiam | Visão de cria: seu talento tem valor</title>
+<style>
+:root{--navy:#123477;--navy-dark:#0b2456;--orange:#f36b08;--yellow:#ffc21c;--cream:#fff8ef;--paper:#fffdf9;--line:#b7c4d3;--cyan:#32b9e8;--muted:#4b5c79}
+*{box-sizing:border-box}
+html{background:var(--cream)}
+body{margin:0;padding:8px;background:var(--cream);font-family:Arial,Helvetica,sans-serif;color:var(--navy-dark)}
+.page{max-width:1600px;margin:0 auto;background:var(--cream);border:5px solid var(--orange);border-radius:28px;overflow:hidden;min-height:calc(100vh - 16px);display:flex;flex-direction:column}
+.site-header{display:flex;align-items:center;gap:18px;padding:12px 24px 10px;border-bottom:5px solid var(--orange);background:#fffaf3;min-height:72px}
+.header-sub{font-size:clamp(16px,2vw,27px);font-weight:900;line-height:1.1;text-transform:uppercase;letter-spacing:.1px;flex:1;color:var(--navy);}
+.logo{display:none}
+.intro{padding:11px 26px 9px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:var(--navy);font-weight:900;text-transform:uppercase;letter-spacing:.5px;border-radius:999px;padding:8px 16px;margin-bottom:8px;font-size:clamp(14px,1.5vw,22px)}
+.kicker .mini-icon{font-size:1.2em}
+h1{margin:0 0 7px;color:var(--navy);font-size:clamp(28px,3.5vw,48px);line-height:1.04;letter-spacing:-1px}
+.intro p{margin:0 0 9px;max-width:1450px;font-size:clamp(14px,1.25vw,18px);line-height:1.4;font-weight:500}.intro .exercise-guidance{margin-top:10px}.intro .ppt-guidance{margin-top:10px;margin-bottom:0;font-size:clamp(13px,1.05vw,16px)}.ppt-guidance a{color:var(--navy);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.work-area{display:block;padding:8px 22px 16px;align-items:stretch;flex:1;min-height:0}
+.illustration{display:none}
+.panel-content{min-width:0;display:block;margin-top:10px}
+.table-wrap{width:100%;min-width:0;border:1.5px solid #aab8cb;border-radius:17px;overflow:hidden;background:#fff;margin-top:8px}
+.exercise-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:clamp(14px,1.08vw,17px);line-height:1.35}
+.exercise-table col.question{width:32%}.exercise-table col.example{width:32%}.exercise-table col.answer{width:36%}
+.exercise-table thead th{padding:10px 8px;color:#fff;font-size:clamp(12px,1.15vw,17px);font-weight:900;text-align:center;line-height:1.15}
+.exercise-table thead th:first-child{background:var(--navy);border-top-left-radius:12px}
+.exercise-table thead th:nth-child(2){background:var(--navy)}
+.exercise-table thead th:last-child{background:var(--orange);border-top-right-radius:12px}
+.exercise-table tbody tr{border-top:1px solid #c6ced8}
+.exercise-table td{padding:10px 12px;vertical-align:middle;overflow-wrap:anywhere}
+.exercise-table td:first-child{font-weight:850;color:var(--navy-dark);border-right:1px solid #c6ced8}
+.exercise-table td:nth-child(2){background:#eaf5ff;border-right:1px solid #c6ced8;color:#102b61}
+.question-label{display:flex;align-items:center;gap:9px}
+.question-icon{flex:0 0 42px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#ffdfec;font-size:25px}
+.exercise-table tbody tr:nth-child(even) .question-icon{background:#bceeff}
+.exercise-table tbody tr:nth-child(3n) .question-icon{background:#ffe15b}
+textarea{display:block;width:100%;min-height:62px;resize:vertical;border:1.5px solid #aab8cb;border-radius:12px;background:#fff;padding:8px 10px;font:500 14px/1.3 Arial,Helvetica,sans-serif;color:var(--navy-dark);outline:none}
+textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(243,107,8,.15)}
+textarea::placeholder{color:#50658c;opacity:1}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:8px 18px 16px}
+button{font:800 15px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;border-radius:999px;padding:12px 19px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;transition:transform .12s ease,box-shadow .12s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 3px 0 rgba(18,52,119,.15)}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button.save{background:var(--navy);color:white}button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.status{text-align:center;min-height:20px;padding:0 12px 10px;color:var(--navy);font-size:12px;font-weight:700}
+.footer-note{display:none}
+@media(max-width:1000px){.work-area{padding:6px 12px 12px}.exercise-table col.question{width:32%}.exercise-table col.example{width:32%}.exercise-table col.answer{width:36%}.question-icon{flex-basis:34px;width:34px;height:34px;font-size:20px}.exercise-table td{padding:8px}textarea{font-size:14px;min-height:58px;padding:8px}}
+@media(max-width:700px){body{padding:0}.page{border-radius:0;border-width:4px;min-height:100vh}.site-header{padding:10px 12px;gap:10px;min-height:0}.header-sub{font-size:clamp(13px,3.5vw,18px)}.logo{width:92px;max-height:54px}.intro{padding:14px 14px 10px}h1{font-size:29px}.intro p{font-size:14px}.work-area{display:block;padding:5px 9px 10px}.illustration{display:none}.panel-content{display:block;margin-top:8px}.table-wrap{overflow:visible;border:0;background:transparent}.exercise-table,.exercise-table tbody,.exercise-table tr,.exercise-table td{display:block;width:100%}.exercise-table colgroup,.exercise-table thead{display:none}.exercise-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid #c6ced8;border-radius:13px;overflow:hidden;margin-bottom:9px;background:#fff}.exercise-table td:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid #c6ced8;padding:8px}.exercise-table td:nth-child(2){border-right:0;padding:8px;font-size:13px}.exercise-table td:nth-child(3){padding:8px}.exercise-table td:nth-child(2)::before{content:'EXEMPLO';display:block;font-size:10px;font-weight:900;color:var(--navy);margin-bottom:4px}.exercise-table td:nth-child(3)::before{content:'AGORA É COM VOCÊ';display:block;font-size:10px;font-weight:900;color:var(--orange);margin-bottom:4px}.question-icon{flex-basis:36px;width:36px;height:36px}textarea{font-size:14px;min-height:76px}.actions{flex-direction:column;align-items:stretch;padding:0 12px 15px;gap:8px}button{width:100%;min-height:46px}}
+@media print{@page{size:A4 landscape;margin:8mm}html,body{background:#fff!important;padding:0!important}.page{border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;height:auto!important;overflow:visible!important}.site-header{padding:0 0 7px!important;border-bottom:3px solid var(--orange)!important}.intro{padding:8px 0!important}.kicker{font-size:11px;padding:5px 10px;margin-bottom:4px}h1{font-size:25px!important}.intro p{font-size:10px!important}.work-area{display:grid!important;grid-template-columns:24% 1fr!important;gap:8px!important;padding:3px 0 8px!important}.illustration{display:flex!important;min-height:0!important}.illustration img{max-height:430px!important}.exercise-table{font-size:9px!important}.exercise-table thead th{font-size:10px!important;padding:5px!important}.exercise-table td{padding:3px 4px!important}.question-icon{width:24px!important;height:24px!important;flex-basis:24px!important;font-size:15px!important}textarea{min-height:38px!important;font-size:9px!important;padding:4px!important;resize:none!important;background:#fff!important;color:#111!important}.actions,.status,.footer-note{display:none!important}}
+
+
+/* Desktop: atividade inteira em uma única tela */
+@media (min-width:701px) {
+  html, body { height:100%; overflow:hidden; }
+  body { padding:6px; }
+  .page { height:calc(100vh - 12px); min-height:0; border-width:4px; border-radius:24px; }
+  .site-header { flex:0 0 54px; min-height:54px; padding:5px 18px; gap:14px; border-bottom-width:4px; }
+  .header-sub { font-size:clamp(15px,1.65vw,24px); line-height:1.05; }
+  .logo { width:clamp(105px,11vw,155px); max-height:46px; }
+  .intro { flex:0 0 auto; padding:8px 20px 5px; }
+  .kicker { padding:5px 12px; margin-bottom:4px; font-size:clamp(12px,1.15vw,16px); }
+  h1 { font-size:clamp(27px,2.7vw,39px); margin:0 0 4px; line-height:1.02; }
+  .intro p { font-size:clamp(12px,1.12vw,16px); line-height:1.22; }
+  .work-area { grid-template-columns:minmax(190px,27%) minmax(0,1fr); gap:10px; padding:5px 12px 6px; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .illustration { min-height:0; height:100%; border-radius:15px; background:#123477; }
+  .illustration img { width:100%; height:100%; max-height:none; object-fit:contain; object-position:center; }
+  .panel-content { min-height:0; }
+  .table-wrap { max-height:100%; }
+  .exercise-table { font-size:clamp(10px,.92vw,13px); line-height:1.16; }
+  .exercise-table thead th { padding:7px 5px; font-size:clamp(10px,.98vw,14px); line-height:1.1; }
+  .exercise-table td { padding:4px 6px; }
+  .question-label { gap:6px; }
+  .question-icon { flex-basis:32px; width:32px; height:32px; border-radius:9px; font-size:19px; }
+  textarea { min-height:38px; max-height:56px; padding:5px 7px; border-radius:9px; font-size:clamp(10px,.88vw,12px); line-height:1.2; resize:none; }
+  .actions { flex:0 0 auto; flex-wrap:nowrap; gap:10px; padding:4px 12px 8px; }
+  button { min-height:38px; padding:8px 15px; font-size:clamp(11px,1vw,14px); }
+  .status { display:none; }
+}
+@media (min-width:701px) and (max-height:700px) {
+  .site-header { flex-basis:46px; min-height:46px; padding:3px 15px; }
+  .logo { max-height:38px; }
+  .intro { padding:5px 17px 3px; }
+  .kicker { padding:4px 10px; margin-bottom:3px; }
+  h1 { font-size:clamp(24px,2.4vw,32px); }
+  .intro p { font-size:12px; }
+  .work-area { padding:3px 10px 4px; gap:8px; }
+  .exercise-table { font-size:11px; line-height:1.2; }
+  .exercise-table thead th { padding:7px 5px; font-size:11px; }
+  .exercise-table td { padding:5px 6px; }
+  .question-label { gap:7px; }
+  .question-icon { width:30px; height:30px; flex-basis:30px; font-size:18px; }
+  textarea { min-height:39px; max-height:48px; font-size:11px; padding:5px 7px; }
+  .actions { padding:4px 10px 6px; }
+  button { min-height:35px; padding:7px 13px; font-size:12px; }
+}
+
+/* Ajuste fino: aproveitar melhor a altura disponível sem criar rolagem no desktop */
+@media (min-width:701px) and (max-height:700px) {
+  .work-area { padding-top:5px; padding-bottom:6px; }
+  .table-wrap { align-self:stretch; display:flex; flex-direction:column; justify-content:center; }
+  .exercise-table { height:100%; }
+  .exercise-table tbody tr { height:1%; }
+  .exercise-table td { padding-top:5px; padding-bottom:5px; }
+  textarea { min-height:39px; max-height:48px; }
+}
+
+
+/* Ajuste visual: ilustração do curso sem fundo azul */
+.illustration{background:transparent!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important}
+.illustration img{background:transparent!important;object-fit:contain!important;object-position:center bottom!important;padding:0!important;filter:none!important}
+@media screen and (min-width:701px){.illustration{padding:0 2px!important}.illustration img{width:100%;height:100%;max-height:100%;}}
+
+/* Ajuste de proporção: instruções mais legíveis e campos um pouco mais compactos */
+@media (min-width:701px) {
+  .intro .intro-objective { font-size:clamp(13px,1.05vw,15px)!important; line-height:1.3!important; margin-bottom:7px!important; }
+  .intro-support { gap:8px; }
+  .intro-support p { font-size:clamp(11px,.9vw,13px)!important; line-height:1.28!important; padding:6px 9px!important; }
+  .intro-support strong { margin-bottom:3px; }
+  .exercise-table { font-size:clamp(11px,.96vw,14px); line-height:1.2; }
+  .exercise-table thead th { padding:6px 5px; }
+  .exercise-table td { padding:3px 5px; }
+  .question-label { gap:5px; }
+  .question-icon { flex-basis:29px; width:29px; height:29px; font-size:17px; }
+  textarea { min-height:32px; max-height:45px; padding:4px 6px; font-size:clamp(11px,.88vw,13px); line-height:1.2; }
+}
+@media (min-width:701px) and (max-height:700px) {
+  .intro .intro-objective { font-size:13px!important; line-height:1.28!important; }
+  .intro-support p { font-size:11px!important; line-height:1.25!important; padding:5px 8px!important; }
+  .exercise-table td { padding-top:3px; padding-bottom:3px; }
+  .question-icon { flex-basis:27px; width:27px; height:27px; font-size:16px; }
+  textarea { min-height:30px; max-height:42px; font-size:11px; padding:4px 6px; }
+}
+</style>
+
+<style id="layout-centralizado-ocupacao-total">
+/* Replicação da composição aprovada no exercício “Tamo junto: ecossistema criativo” */
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 20px 7px;min-height:64px;flex:0 0 auto}
+.site-header .header-sub{flex:1;min-width:0;text-align:center;font-size:clamp(16px,2vw,27px);font-weight:900;line-height:1.1;text-transform:uppercase;letter-spacing:.1px}
+.site-header .logo{width:clamp(120px,13vw,190px);height:auto;max-height:68px;object-fit:contain;object-position:center;flex:0 0 auto}
+.intro{text-align:center;padding:8px 20px 7px;flex:0 0 auto}
+.kicker{display:inline-flex;align-items:center;justify-content:center}
+h1{margin:0 auto 5px;line-height:1.04}
+.intro p{margin:0 auto;max-width:1050px;line-height:1.3}
+.work-area{grid-template-columns:minmax(190px,27%) minmax(0,1fr);gap:12px;padding:6px 12px 8px;align-items:stretch;flex:1 1 auto;min-height:0;overflow:hidden}
+.illustration{min-height:0;height:100%;border-radius:20px;background:var(--navy);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.illustration img{position:static;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;display:block}
+.panel-content{min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.table-wrap{height:100%;max-height:100%;min-height:0;display:flex;flex-direction:column;justify-content:stretch;overflow:hidden}
+.exercise-table{height:100%;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:clamp(11px,.95vw,14px);line-height:1.2}
+.exercise-table thead{height:36px}
+.exercise-table tbody tr{height:16.666%;}
+.exercise-table td{padding:6px 7px;vertical-align:middle}
+.exercise-table th{padding:7px 6px;vertical-align:middle}
+.question-label{gap:7px;align-items:center}
+.question-icon{flex:0 0 34px;width:34px;height:34px;font-size:20px}
+textarea{box-sizing:border-box;width:100%;min-height:42px;height:100%;max-height:none;resize:none;padding:7px 9px;font-size:clamp(11px,.9vw,13px);line-height:1.25;overflow:auto}
+.actions{flex:0 0 auto;justify-content:center;flex-wrap:nowrap;gap:12px;padding:7px 12px 9px}
+button{min-height:40px;padding:9px 16px;font-size:clamp(12px,1vw,14px)}
+.status{flex:0 0 auto;padding:0 10px 4px}
+@media screen and (min-width:701px){html,body{height:100%;min-height:0;overflow:hidden}body{padding:8px}.page{height:calc(100vh - 16px);min-height:0;max-height:calc(100vh - 16px);overflow:hidden}.site-header{min-height:58px;padding:6px 18px}.intro{padding:8px 20px 6px}.work-area{flex:1 1 0;min-height:0}.exercise-table tbody tr{height:16.666%}.exercise-table td{padding-top:5px;padding-bottom:5px}textarea{min-height:0;height:100%;max-height:none}.illustration img{object-fit:contain}}
+@media screen and (min-width:701px) and (max-height:700px){.site-header{min-height:48px;padding:4px 15px}.site-header .logo{max-height:42px}.intro{padding:5px 16px 4px}.kicker{padding:4px 10px;margin-bottom:3px}h1{font-size:clamp(23px,2.4vw,32px);margin-bottom:3px}.intro p{font-size:12px}.work-area{padding:4px 10px 5px;gap:9px}.exercise-table{font-size:11px}.exercise-table thead th{padding:5px 4px}.exercise-table td{padding:3px 5px}.question-icon{width:29px;height:29px;flex-basis:29px;font-size:18px}textarea{font-size:11px;padding:5px 6px}.actions{padding:4px 8px 5px}button{min-height:34px;padding:6px 12px}}
+@media screen and (max-width:700px){html,body{height:auto;overflow:auto}.page{height:auto;min-height:calc(100vh - 16px);max-height:none;overflow:visible}.site-header{padding:9px 12px;gap:10px;min-height:0}.site-header .header-sub{font-size:clamp(13px,3.5vw,18px);text-align:center}.site-header .logo{width:92px;max-height:54px}.intro{text-align:center;padding:9px 12px}.work-area{display:flex;flex-direction:column;overflow:visible;padding:6px 8px 10px}.illustration{height:180px;min-height:180px;flex:0 0 180px}.illustration img{object-fit:contain}.panel-content,.table-wrap{height:auto;max-height:none;overflow:visible}.exercise-table{height:auto;font-size:12px}.exercise-table tbody tr{height:auto}.exercise-table td{padding:5px}.question-icon{width:28px;height:28px;flex-basis:28px;font-size:17px}textarea{height:70px;min-height:70px;max-height:70px;font-size:12px}.actions{flex-wrap:wrap;flex-direction:column;align-items:stretch}.actions button{width:100%}}
+@media print{.site-header .header-sub{text-align:center}.intro{text-align:center}.work-area{grid-template-columns:24% 1fr;overflow:visible}.exercise-table{height:auto}.exercise-table tbody tr{height:auto}.actions,.status{display:none!important}}
+</style>
+
+
+<style id="ajustes-finais-transparencia-e-cabecalho">
+/* A ilustração usa transparência real, sem padrão quadriculado incorporado. */
+.illustration,
+.illustration img { background: transparent !important; }
+.illustration img { object-fit: contain !important; object-position: center center !important; }
+/* O cabeçalho identifica o exercício; as instruções começam logo abaixo. */
+.site-header { justify-content: space-between !important; }
+.site-header .header-sub { text-align: left !important; margin-right: auto; }
+@media print { .site-header .header-sub { text-align: left !important; } }
+</style>
+
+
+<style id="tipografia-referencia-iet-final">
+/* Hierarquia tipográfica alinhada à referência visual do curso. As fontes proprietárias serão usadas se estiverem disponíveis; caso contrário, o navegador utiliza Arial como fallback. */
+body, p, label, input, textarea, button, li, .intro-objective, .footer-note, .status, .question-card, .question-head { font-family: "Itaú Text Pro", Arial, Helvetica, sans-serif !important; }
+h1, h2, h3, .site-header .header-sub, .intro-heading h1, .network-map-title, .section-title { font-family: "Itaú Display Pro", Arial, Helvetica, sans-serif !important; font-weight: 800 !important; }
+.site-header .header-sub, h1, .intro-heading h1 { letter-spacing: 0 !important; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<div class="header-sub">Meus talentos me guiam</div>
+</header>
+<section class="intro">
+  <p class="intro-objective">O objetivo deste exercício é ajudar você a reconhecer seus talentos e entender como eles se desenvolvem a partir da sua história, do ambiente em que você vive, das suas relações, dos seus estudos e de tantas outras experiências.</p>
+  <div class="intro-support">
+    <p class="exercise-guidance"><strong>Como fazer a atividade</strong><span>Apresentamos um exemplo para orientar a atividade. Repare como cada pergunta ajuda a pensar no que torna seu talento criativo único e em como ele pode gerar valor econômico.</span></p>
+    <p class="ppt-guidance"><strong>Outra opção: modelo em PowerPoint</strong><span>Recomendamos que registre sua atividade neste modelo que disponibilizamos. Se preferir, você também pode fazer a atividade no <a href="https://docs.google.com/presentation/u/0/d/1i9gPqhtezHJKB6JBHRi_SaLcVys7N1ToeUJ6XqAutCU/edit" target="_blank" rel="noopener noreferrer">modelo de exercícios em PowerPoint</a>.</span></p>
+  </div>
+</section>
+<main class="work-area">
+<section aria-label="Exercício interativo Meus talentos me guiam" class="panel-content">
+<form id="skillsForm"><div class="table-wrap"><table class="exercise-table">
+<colgroup><col class="question"/><col class="example"/><col class="answer"/></colgroup>
+<thead><tr><th>PERGUNTA</th><th>EXEMPLO DE PREENCHIMENTO</th><th>AGORA É COM VOCÊ!</th></tr></thead><tbody>
+<tr><td><div class="question-label"><span aria-hidden="true" class="question-icon">★</span><label for="answer-1">Quais são meus talentos criativos? Liste até 3.</label></div></td><td>Cozinhar.</td><td><textarea aria-label="Liste até três talentos criativos" data-answer="1" id="answer-1" name="answer-1" placeholder="Liste até três talentos criativos."></textarea></td></tr>
+<tr><td><div class="question-label"><span aria-hidden="true" class="question-icon">◎</span><label for="answer-2">Como e com quem aprendi?</label></div></td><td>Observando meu pai e fazendo o curso técnico em Gastronomia na minha cidade.</td><td><textarea aria-label="Conte como e com quem aprendeu" data-answer="2" id="answer-2" name="answer-2" placeholder="Conte como e com quem aprendeu."></textarea></td></tr>
+<tr><td><div class="question-label"><span aria-hidden="true" class="question-icon">⚒</span><label for="answer-3">De que materiais, ferramentas ou recursos preciso?</label></div></td><td>Utensílios de cozinha, fogão e alimentos, sobretudo vegetais.</td><td><textarea aria-label="Liste os materiais, ferramentas ou recursos de que precisa" data-answer="3" id="answer-3" name="answer-3" placeholder="Liste os materiais, ferramentas ou recursos de que precisa."></textarea></td></tr>
+<tr><td><div class="question-label"><span aria-hidden="true" class="question-icon">☆</span><label for="answer-4">Que referências culturais, pessoas ou experiências influenciam esse talento?</label></div></td><td>Jantares de domingo preparados pelo meu pai, com toda a família reunida.</td><td><textarea aria-label="Descreva as referências culturais, pessoas ou experiências que influenciam seu talento" data-answer="4" id="answer-4" name="answer-4" placeholder="Descreva referências culturais, pessoas ou experiências."></textarea></td></tr>
+<tr><td><div class="question-label"><span aria-hidden="true" class="question-icon">↗</span><label for="answer-5">Quem poderia se interessar por esse talento?</label></div></td><td>Pessoas que não gostam de cozinhar, mas adoram comer bem!</td><td><textarea aria-label="Pense em quem poderia se interessar pelo seu talento" data-answer="5" id="answer-5" name="answer-5" placeholder="Pense em quem poderia se interessar pelo seu talento."></textarea></td></tr>
+<tr><td><div class="question-label"><span aria-hidden="true" class="question-icon">$</span><label for="answer-6">Como posso transformar esse talento em um trabalho e gerar renda?</label></div></td><td>Criar cardápios inspirados na história da minha família, utilizando ingredientes da minha região.</td><td><textarea aria-label="Escreva como pode transformar seu talento em trabalho e gerar renda" data-answer="6" id="answer-6" name="answer-6" placeholder="Escreva como pode transformar seu talento em trabalho e gerar renda."></textarea></td></tr>
+</tbody></table></div></form></section>
+</main>
+<div class="actions">
+<button class="clear" id="clearBtn" type="button">↻ Limpar respostas</button>
+<button class="save" id="saveBtn" type="button">▣ Salvar rascunho</button>
+<button class="primary" id="pdfBtn" type="button">⇩ Baixar em PDF</button>
+</div>
+<div aria-live="polite" class="status" id="status" role="status">Suas respostas são salvas neste navegador quando você salva o progresso. Para guardar uma cópia, use “Baixar em PDF”.</div>
+</div>
+<script>
+(function(){
+  const STORAGE_KEY = "criativos-visao-de-cria-meus-talentos-v3";
+  const fields = Array.from(document.querySelectorAll("[data-answer]"));
+  const status = document.getElementById("status");
+  let saveTimer = null;
+  function readAnswers(){const result={};fields.forEach(field=>result[field.dataset.answer]=field.value);return result;}
+  function applyAnswers(data){if(!data||typeof data!=="object")return;fields.forEach(field=>{if(Object.prototype.hasOwnProperty.call(data,field.dataset.answer))field.value=String(data[field.dataset.answer]??"");});}
+  function save(showMessage=true){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readAnswers()));if(showMessage)status.textContent="Rascunho salvo neste navegador. Você pode voltar e continuar por aqui.";return true;}catch(e){if(showMessage)status.textContent="Não foi possível salvar neste navegador. Você ainda pode baixar o PDF.";return false;}}
+  function scheduleSave(){status.textContent="Salvando suas respostas...";clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(true),450);}
+  try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)applyAnswers(JSON.parse(saved));}catch(e){}
+  fields.forEach(field=>field.addEventListener("input",scheduleSave));
+  document.getElementById("saveBtn").addEventListener("click",()=>save(true));
+  document.getElementById("clearBtn").addEventListener("click",()=>{if(!window.confirm("Quer apagar todas as respostas deste exercício? Esta ação não pode ser desfeita."))return;fields.forEach(field=>field.value="");try{localStorage.removeItem(STORAGE_KEY);}catch(e){}status.textContent="Respostas apagadas. Você pode começar novamente.";});
+  document.getElementById("pdfBtn").addEventListener("click",()=>{save(false);status.textContent="Na janela de impressão, escolha ‘Salvar como PDF’ para baixar seu exercício.";window.print();});
+})();
+</script>
+
+<style id="ajuste-introducao-e-tabela-sem-sobreposicao">
+/* Introdução reorganizada sem alterar o conteúdo pedagógico nem a tabela original. */
+.intro{padding:7px 18px 6px!important; flex:0 0 auto; text-align:left!important;}
+.intro-heading{display:flex;align-items:center;gap:14px;margin-bottom:5px;}
+.intro-heading .kicker{flex:0 0 auto;margin:0;padding:5px 12px;font-size:13px;}
+.intro-heading h1{font-size:clamp(25px,2.3vw,34px)!important;margin:0!important;line-height:1.04;}
+.intro-objective{margin:0 0 7px!important;max-width:none!important;font-size:clamp(12px,1.03vw,14px)!important;line-height:1.3!important;}
+.intro-support{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;}
+.intro-support p{margin:0!important;padding:7px 10px;border-radius:10px;background:#ffe7d7;font-size:clamp(11px,.9vw,13px)!important;line-height:1.25!important;min-width:0;}
+.intro-support strong,.intro-support span{display:block;}
+.intro-support strong{color:var(--navy);font-size:1em;margin-bottom:3px;}
+.intro-support .ppt-guidance{background:#eaf5ff;}
+.intro-support a{overflow-wrap:anywhere;}
+/* A tabela e os botões ocupam áreas separadas; nenhuma linha fica por baixo dos botões. */
+.work-area{display:flex!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;padding:5px 12px 5px!important;}
+.panel-content{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;height:100%!important;min-height:0!important;overflow:hidden!important;margin-top:0!important;}
+.panel-content form{display:flex;flex:1 1 auto;min-height:0;}
+.table-wrap{flex:1 1 auto!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;margin-top:0!important;}
+.exercise-table{height:100%!important;}
+.exercise-table thead{height:32px!important;}
+.exercise-table tbody tr{height:auto!important;}
+.exercise-table td{padding:4px 7px!important;}
+.question-label{gap:6px!important;}
+.question-icon{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:18px!important;}
+textarea{height:100%!important;min-height:36px!important;max-height:none!important;padding:5px 7px!important;font-size:clamp(11px,.85vw,12px)!important;line-height:1.2!important;}
+.actions{flex:0 0 auto!important;justify-content:center!important;flex-wrap:nowrap!important;padding:4px 12px 5px!important;gap:10px!important;}
+.actions button{min-height:36px!important;padding:7px 14px!important;font-size:12px!important;}
+.status{flex:0 0 auto!important;min-height:14px!important;padding:0 8px 3px!important;font-size:10px!important;}
+@media screen and (min-width:701px) and (max-height:700px){
+ .intro{padding:5px 15px 4px!important;}
+ .intro-heading h1{font-size:clamp(22px,2.1vw,29px)!important;}
+ .intro-objective{font-size:11px!important;margin-bottom:5px!important;}
+ .intro-support{gap:7px;}
+ .intro-support p{font-size:10px!important;padding:5px 8px;}
+ .work-area{padding:4px 10px!important;}
+ .exercise-table td{padding:3px 5px!important;}
+ textarea{min-height:31px!important;font-size:10px!important;}
+ .actions{padding:3px 8px!important;}
+}
+@media screen and (max-width:700px){
+ .intro{padding:12px 14px 8px!important;}
+ .intro-heading{display:block;margin-bottom:7px;}
+ .intro-heading .kicker{margin-bottom:7px;}
+ .intro-heading h1{font-size:28px!important;}
+ .intro-objective{font-size:14px!important;line-height:1.4!important;}
+ .intro-support{grid-template-columns:1fr;gap:7px;}
+ .intro-support p{font-size:13px!important;padding:9px 10px;}
+ .work-area{display:block!important;overflow:visible!important;}
+ .panel-content{display:block!important;height:auto!important;overflow:visible!important;}
+ .panel-content form{display:block;}
+ .table-wrap{height:auto!important;max-height:none!important;overflow:visible!important;}
+ .exercise-table{height:auto!important;}
+ .exercise-table tbody tr{height:auto!important;}
+ textarea{height:72px!important;min-height:72px!important;}
+ .actions{flex-direction:column!important;align-items:stretch!important;flex-wrap:wrap!important;padding:5px 12px 12px!important;}
+ .actions button{width:100%!important;}
+ .status{font-size:11px!important;padding:0 10px 8px!important;}
+}
+@media print{
+ .intro{text-align:left!important;padding:7px 0!important;}
+ .intro-heading h1{font-size:25px!important;}
+ .intro-support p{font-size:10px!important;}
+ .work-area{display:block!important;overflow:visible!important;}
+ .panel-content,.panel-content form,.table-wrap{display:block!important;height:auto!important;overflow:visible!important;}
+ .exercise-table{height:auto!important;}
+ .exercise-table tbody tr{height:auto!important;}
+ textarea{height:36px!important;min-height:36px!important;}
+}
+</style>
+
+</body></html>
